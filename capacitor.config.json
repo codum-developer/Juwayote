@@ -1,0 +1,8 @@
+{
+  "appId": "com.juwayote.registre",
+  "appName": "Juwayote",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

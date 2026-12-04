@@ -1,0 +1,115 @@
+/* Variables de style propres à la page À propos (modifiables librement) */
+:root {
+  --about-bg: #f4f6f9;
+  --about-surface: #ffffff;
+  --about-text: #131c2e;
+  --about-muted: #5a677d;
+  --about-accent: #0f6cbd;
+  --about-gold: #b47b00;
+  --about-border: #dce3ec;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.about-page {
+  margin: 0;
+  padding: 0 0 32px;
+  background-color: var(--about-bg);
+  color: var(--about-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+/* En-tête supérieur */
+.about-header {
+  background: var(--about-surface);
+  border-bottom: 1px solid var(--about-border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: var(--about-accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.about-tag {
+  background: #fff4d6;
+  color: var(--about-gold);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Conteneur principal */
+.about-container {
+  max-width: 680px;
+  margin: 16px auto 0;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-card {
+  background: var(--about-surface);
+  border: 1px solid var(--about-border);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 2px 8px rgba(19, 28, 46, 0.05);
+}
+
+.hero-section h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.hero-lead {
+  margin: 0;
+  color: var(--about-muted);
+  font-size: 15px;
+}
+
+.about-card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.about-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.about-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.about-list li + li {
+  margin-top: 6px;
+}
+
+.custom-notes {
+  border-left: 4px solid var(--about-accent);
+}
+
+.credit-line {
+  color: var(--about-muted);
+  font-size: 13px;
+}

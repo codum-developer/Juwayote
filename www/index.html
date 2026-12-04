@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Juwayote — Registre des dépenses</title>
+  <!-- Feuille de style principale mobile-first sans dépendance externe -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Écran de configuration initiale au premier lancement (persisté dans IndexedDB) -->
+  <section id="onboardingView" class="onboarding-screen hidden" aria-label="Configuration initiale">
+    <div class="onboarding-card">
+      <div class="brand-header">
+        <span class="brand-badge">Karibu • RDC</span>
+        <h1>Juwayote</h1>
+        <p class="subtitle">
+          Configure ton registre avant de commencer. Tout est enregistré localement sur ton appareil (sans internet).
+        </p>
+      </div>
+
+      <form id="onboardingForm" class="stack-lg">
+        <div class="form-group">
+          <label for="registerNameInput">Nom du registre</label>
+          <input
+            type="text"
+            id="registerNameInput"
+            placeholder="Ex. Registre Maison & Boutique"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="ownerNameInput">Ton nom / Titulaire (optionnel)</label>
+          <input
+            type="text"
+            id="ownerNameInput"
+            placeholder="Ex. Alain"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="initialEntitiesInput">Entités / Personnes physiques de départ</label>
+          <input
+            type="text"
+            id="initialEntitiesInput"
+            placeholder="Ex. Alain, Maison, Boutique"
+            required
+          />
+          <small class="hint">Sépare les noms par des virgules. Tu pourras en ajouter d'autres plus tard.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="initialMotifsInput">Motifs de dépenses possibles</label>
+          <input
+            type="text"
+            id="initialMotifsInput"
+            placeholder="Ex. Nourriture, Transport, Achat bonbons, Communication"
+            required
+          />
+          <small class="hint">Sépare les motifs par des virgules. Tu pourras aussi écrire un motif personnalisé lors d'une dépense.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Enregistrer et démarrer Juwayote
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Conteneur principal de l'application une fois l'onboarding terminé -->
+  <div id="mainAppShell" class="app-shell hidden">
+    <!-- En-tête supérieur avec nom du registre, touche Swahili RDC et accès À propos -->
+    <header class="topbar">
+      <div class="topbar-titles">
+        <span class="topbar-tag">Juwayote • Malipo &amp; Matumizi</span>
+        <h1 id="headerRegisterTitle" class="topbar-title">Juwayote</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="offlineStatusBadge" class="status-pill">Hors ligne OK</span>
+        <a href="about.html" class="btn-link-chip" title="À propos de Juwayote">À propos</a>
+      </div>
+    </header>
+
+    <!-- Zone de notification discrète pour les confirmations et alertes -->
+    <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Zone des onglets actifs -->
+    <main class="main-content">
+      <!-- ONGLET 1 : ENREGISTREMENT RAPIDE D'UNE DÉPENSE -->
+      <section id="tab-expense" class="tab-panel active" aria-label="Enregistrement des dépenses">
+        <div class="card">
+          <div class="card-header">
+            <h2>Nouvelle sortie d'argent</h2>
+            <span class="card-subtitle">Hali ya leo • Saisie locale</span>
+          </div>
+
+          <form id="expenseForm" class="stack-md">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="expenseAmountInput">Montant</label>
+                <input
+                  type="number"
+                  id="expenseAmountInput"
+                  step="any"
+                  min="0.01"
+                  placeholder="Ex. 5000 ou 10"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="expenseCurrencySelect">Devise</label>
+                <select id="expenseCurrencySelect">
+                  <option value="CDF">Franc congolais (CDF / FC)</option>
+                  <option value="USD">Dollar américain (USD / $)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="expenseEntitySelect">Qui / Quelle entité a pris ou dépensé ?</label>
+                <button type="button" id="quickAddEntityBtn" class="inline-action">+ Ajouter</button>
+              </div>
+              <select id="expenseEntitySelect" required></select>
+
+              <!-- Mini bloc d'ajout rapide d'entité sans quitter la saisie -->
+              <div id="quickEntityBox" class="inline-creator hidden">
+                <input type="text" id="quickEntityNameInput" placeholder="Nouvelle personne ou entité..." />
+                <button type="button" id="saveQuickEntityBtn" class="btn btn-secondary btn-sm">Valider</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseMotifSelect">Motif (Pourquoi l'argent est sorti ?)</label>
+              <select id="expenseMotifSelect"></select>
+            </div>
+
+            <!-- Champ motif personnalisé affiché lorsque l'utilisateur choisit "Motif personnalisé" -->
+            <div id="customMotifContainer" class="custom-motif-box hidden">
+              <div class="form-group">
+                <label for="customMotifInput">Motif personnalisé</label>
+                <input
+                  type="text"
+                  id="customMotifInput"
+                  placeholder="Ex. Achat bonbons, Réparation moto..."
+                />
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="saveCustomMotifCheckbox" checked />
+                <span>Ajouter aussi ce motif dans la liste enregistrée</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseDateInput">Date de la sortie</label>
+              <input type="date" id="expenseDateInput" required />
+            </div>
+
+            <div class="form-group">
+              <label for="expenseNoteInput">Note complémentaire (optionnel)</label>
+              <input type="text" id="expenseNoteInput" placeholder="Détail court si nécessaire" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Enregistrer la dépense
+            </button>
+          </form>
+        </div>
+
+        <!-- Aperçu rapide des dernières sorties enregistrées -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Dernières sorties enregistrées</h3>
+            <button type="button" class="inline-action" data-jump-tab="history">Tout voir</button>
+          </div>
+          <ul id="recentExpensesList" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- ONGLET 2 : DASHBOARD, RAPPORTS MENSUELS / LIBRES ET CLASSEMENTS -->
+      <section id="tab-reports" class="tab-panel" aria-label="Dashboard et rapports">
+        <!-- Contrôle de période : mois par défaut + consultation libre à tout moment -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Rapports &amp; Classements</h2>
+            <span class="card-subtitle">Analyse des sorties</span>
+          </div>
+
+          <div class="period-modes" role="tablist" aria-label="Type de période">
+            <button type="button" class="period-mode-btn active" data-period-mode="month">Par mois</button>
+            <button type="button" class="period-mode-btn" data-period-mode="custom">Période libre</button>
+            <button type="button" class="period-mode-btn" data-period-mode="all">Tout</button>
+          </div>
+
+          <!-- Contrôle mensuel (par défaut) -->
+          <div id="monthPeriodControls" class="month-picker-bar">
+            <button type="button" id="prevMonthBtn" class="btn btn-secondary btn-sm" aria-label="Mois précédent">◀</button>
+            <input type="month" id="reportMonthInput" aria-label="Choisir le mois" />
+            <button type="button" id="nextMonthBtn" class="btn btn-secondary btn-sm" aria-label="Mois suivant">▶</button>
+          </div>
+
+          <!-- Contrôle période libre (dates début / fin) -->
+          <div id="customPeriodControls" class="form-row-2 hidden">
+            <div class="form-group">
+              <label for="customStartDateInput">Date début</label>
+              <input type="date" id="customStartDateInput" />
+            </div>
+            <div class="form-group">
+              <label for="customEndDateInput">Date fin</label>
+              <input type="date" id="customEndDateInput" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartes de totaux globaux en CDF et USD -->
+        <div class="totals-grid">
+          <div class="metric-card">
+            <span class="metric-label">Total dépenses (CDF)</span>
+            <strong id="totalCdfValue" class="metric-value">0 FC</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Total dépenses (USD)</span>
+            <strong id="totalUsdValue" class="metric-value">$0.00</strong>
+          </div>
+        </div>
+
+        <div id="combinedTotalBanner" class="info-banner hidden">
+          Estimation combinée (avec taux configuré) : <strong id="combinedCdfValue">0 FC</strong>
+        </div>
+
+        <!-- Classement des entités / personnes ayant le plus dépensé -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Classement par personne / entité</h3>
+            <span id="entityCountBadge" class="pill-count">0</span>
+          </div>
+          <p class="card-help">Qui ou quel poste a cumulé le plus de dépenses sur la période choisie.</p>
+          <div id="entityRankingList" class="ranking-list"></div>
+        </div>
+
+        <!-- Classement des motifs les plus coûteux -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Classement par motif</h3>
+            <span id="motifCountBadge" class="pill-count">0</span>
+          </div>
+          <p class="card-help">Les motifs (« pourquoi ») qui représentent le plus de sorties d'argent.</p>
+          <div id="motifRankingList" class="ranking-list"></div>
+        </div>
+      </section>
+
+      <!-- ONGLET 3 : HISTORIQUE COMPLET -->
+      <section id="tab-history" class="tab-panel" aria-label="Historique des dépenses">
+        <div class="card">
+          <div class="card-header">
+            <h2>Historique des sorties</h2>
+            <span id="historyCountLabel" class="pill-count">0 ligne</span>
+          </div>
+
+          <div class="filters-grid">
+            <div class="form-group">
+              <label for="historyEntityFilter">Entité</label>
+              <select id="historyEntityFilter">
+                <option value="">Toutes les entités</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="historyCurrencyFilter">Devise</label>
+              <select id="historyCurrencyFilter">
+                <option value="">CDF &amp; USD</option>
+                <option value="CDF">CDF uniquement</option>
+                <option value="USD">USD uniquement</option>
+              </select>
+            </div>
+          </div>
+
+          <ul id="historyList" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- ONGLET 4 : PARAMÈTRES, STOCKAGE LOCAL (1 GO+), CLOUD & À PROPOS -->
+      <section id="tab-settings" class="tab-panel" aria-label="Paramètres et sauvegarde">
+        <!-- Informations sur le stockage local IndexedDB et espace disponible -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Stockage local (IndexedDB)</h2>
+            <span id="persistenceBadge" class="status-pill">Vérification...</span>
+          </div>
+          <p class="card-help">
+            La configuration, les entités, les motifs et les dépenses sont stockés dans IndexedDB (support large jusqu'à 1 Go+ selon l'espace libre du téléphone).
+          </p>
+          <div id="storageQuotaText" class="quota-box">Calcul de l'espace local...</div>
+        </div>
+
+        <!-- Modification du registre, entités, motifs et taux de change -->
+        <div class="card">
+          <h3>Registre, entités &amp; motifs</h3>
+
+          <form id="settingsRegisterForm" class="stack-md">
+            <div class="form-group">
+              <label for="settingsRegisterName">Nom du registre</label>
+              <input type="text" id="settingsRegisterName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="settingsOwnerName">Titulaire</label>
+              <input type="text" id="settingsOwnerName" />
+            </div>
+
+            <div class="form-group">
+              <label for="settingsExchangeRate">Taux indicatif CDF pour 1 USD (optionnel)</label>
+              <input type="number" id="settingsExchangeRate" step="any" min="1" placeholder="Ex. 2800" />
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-full">Mettre à jour les paramètres</button>
+          </form>
+
+          <hr class="divider" />
+
+          <div class="form-group">
+            <label for="newEntityInput">Ajouter une entité / personne physique</label>
+            <div class="row-inline">
+              <input type="text" id="newEntityInput" placeholder="Ex. Alain" />
+              <button type="button" id="addEntityBtn" class="btn btn-primary btn-sm">Ajouter</button>
+            </div>
+            <div id="settingsEntitiesChips" class="chip-group"></div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="form-group">
+            <label for="newMotifInput">Ajouter un motif de dépense</label>
+            <div class="row-inline">
+              <input type="text" id="newMotifInput" placeholder="Ex. Achat bonbons" />
+              <button type="button" id="addMotifBtn" class="btn btn-primary btn-sm">Ajouter</button>
+            </div>
+            <div id="settingsMotifsChips" class="chip-group"></div>
+          </div>
+        </div>
+
+        <!-- Sauvegarde / Restauration Cloud (Firebase gratuit) -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Sauvegarde Cloud (Firebase)</h3>
+            <span id="cloudStatusBadge" class="status-pill muted">Non configuré</span>
+          </div>
+          <p class="card-help">
+            Permet de sauvegarder ton registre en ligne et de le récupérer sur un autre appareil avec ton compte une fois les clés ajoutées dans <code>www/js/firebase-sync.js</code>.
+          </p>
+
+          <div id="cloudAuthForm" class="stack-sm">
+            <input type="email" id="cloudEmailInput" placeholder="Adresse e-mail" />
+            <input type="password" id="cloudPasswordInput" placeholder="Mot de passe (6 caractères min.)" />
+            <div class="row-2-btns">
+              <button type="button" id="cloudSignInBtn" class="btn btn-secondary btn-sm">Connexion / Créer compte</button>
+              <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm hidden">Déconnexion</button>
+            </div>
+          </div>
+
+          <div class="row-2-btns mt-sm">
+            <button type="button" id="cloudBackupBtn" class="btn btn-primary btn-sm">Sauvegarder Cloud</button>
+            <button type="button" id="cloudRestoreBtn" class="btn btn-secondary btn-sm">Restaurer Cloud</button>
+          </div>
+        </div>
+
+        <!-- Export / Import fichier JSON local -->
+        <div class="card">
+          <h3>Sauvegarde fichier local (JSON)</h3>
+          <p class="card-help">Exporte ou importe une copie complète de ton registre sans dépendre du cloud.</p>
+          <div class="row-2-btns">
+            <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm">Exporter JSON</button>
+            <label for="importJsonInput" class="btn btn-outline btn-sm file-label-btn">Importer JSON</label>
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Accès rapide à la page À propos modifiable en HTML/CSS -->
+        <div class="card">
+          <h3>À propos de Juwayote</h3>
+          <p class="card-help">
+            Page dédiée (<code>www/about.html</code> et <code>www/css/about.css</code>) conçue pour être modifiée facilement dans SPCK Editor.
+          </p>
+          <a href="about.html" class="btn btn-secondary btn-full">Ouvrir la page À propos</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barre de navigation inférieure fixe à 4 onglets -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-btn active" data-tab="expense">
+        <span class="nav-icon">＋</span>
+        <span class="nav-label">Saisie</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="reports">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Rapports</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="history">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-label">Historique</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Paramètres</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Chargement séquentiel des modules : stockage IndexedDB, Cloud Firebase, puis logique UI -->
+  <script src="js/storage.js"></script>
+  <script src="js/firebase-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

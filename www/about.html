@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — Juwayote</title>
+  <!-- Feuille de style dédiée à la page À propos (facile à modifier dans SPCK Editor) -->
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body class="about-page">
+  <!-- Barre supérieure de navigation vers l'application principale -->
+  <header class="about-header">
+    <a href="index.html" class="back-btn">← Retour au registre</a>
+    <span class="about-tag">Karibu • RDC</span>
+  </header>
+
+  <main class="about-container">
+    <!-- Carte principale de présentation de Juwayote -->
+    <section class="about-card hero-section">
+      <h1>Juwayote</h1>
+      <p class="hero-lead">
+        Registre personnel et quotidien de suivi des sorties d'argent en <strong>Franc congolais (CDF)</strong> et <strong>Dollar américain (USD)</strong>, pensé pour fonctionner sans connexion internet.
+      </p>
+    </section>
+
+    <!-- Bloc d'identité et philosophie (modifiable librement) -->
+    <section class="about-card">
+      <h2>Pourquoi Juwayote ?</h2>
+      <p>
+        Chaque sortie d'argent compte : savoir <strong>qui</strong> a pris ou dépensé l'argent, <strong>combien</strong>, <strong>dans quelle devise</strong> et <strong>pourquoi</strong> permet de garder une vision claire mois après mois, ou sur n'importe quelle période.
+      </p>
+      <ul class="about-list">
+        <li><strong>Hors ligne d'abord :</strong> base locale IndexedDB avec support de grands volumes de données (jusqu'à 1 Go+ selon l'espace disponible).</li>
+        <li><strong>Rapports &amp; classements :</strong> suivi mensuel par défaut, consultation libre à tout moment, totaux CDF/USD et classement des entités et motifs.</li>
+        <li><strong>Sauvegarde flexible :</strong> export/import JSON local et sauvegarde/restauration Cloud optionnelle.</li>
+      </ul>
+    </section>
+
+    <!-- Zone personnalisable par l'auteur dans SPCK Editor -->
+    <section class="about-card custom-notes">
+      <h2>Notes de l'auteur</h2>
+      <p>
+        Tu peux modifier ce texte directement dans <code>www/about.html</code> et ajuster les couleurs dans <code>www/css/about.css</code> avec SPCK Editor.
+      </p>
+      <p class="credit-line">
+        Projet : <strong>Juwayote</strong> • Édition mobile &amp; web
+      </p>
+    </section>
+  </main>
+</body>
+</html>
