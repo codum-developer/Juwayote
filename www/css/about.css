@@ -1,12 +1,12 @@
 /* Variables de style propres à la page À propos (modifiables librement) */
 :root {
-  --about-bg: #f4f6f9;
-  --about-surface: #ffffff;
-  --about-text: #131c2e;
-  --about-muted: #5a677d;
+  --about-bg: #505153;
+  --about-surface: #747474;
+  --about-text: #FFFFFF;
+  --about-muted: #F9F9F9;
   --about-accent: #0f6cbd;
   --about-gold: #b47b00;
-  --about-border: #dce3ec;
+  --about-border: #DCECE5;
 }
 
 *,

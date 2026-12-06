@@ -6,6 +6,9 @@
   <title>Juwayote — Registre des dépenses</title>
   <!-- Feuille de style principale mobile-first sans dépendance externe -->
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="vendor/css/all.css">
+
+
 </head>
 <body>
   <!-- Écran de configuration initiale au premier lancement (persisté dans IndexedDB) -->
@@ -73,11 +76,11 @@
     <!-- En-tête supérieur avec nom du registre, touche Swahili RDC et accès À propos -->
     <header class="topbar">
       <div class="topbar-titles">
-        <span class="topbar-tag">Juwayote • Malipo &amp; Matumizi</span>
+        <span class="topbar-tag">Juwayote</span>
         <h1 id="headerRegisterTitle" class="topbar-title">Juwayote</h1>
       </div>
       <div class="topbar-actions">
-        <span id="offlineStatusBadge" class="status-pill">Hors ligne OK</span>
+        <span id="offlineStatusBadge" class="status-pill">Hors ligne</span>
         <a href="about.html" class="btn-link-chip" title="À propos de Juwayote">À propos</a>
       </div>
     </header>
@@ -345,10 +348,10 @@
         <div class="card">
           <div class="card-header">
             <h3>Sauvegarde Cloud (Firebase)</h3>
-            <span id="cloudStatusBadge" class="status-pill muted">Non configuré</span>
+            <span id="cloudStatusBadge" class="status-pill muted">Pas encore disponible</span>
           </div>
           <p class="card-help">
-            Permet de sauvegarder ton registre en ligne et de le récupérer sur un autre appareil avec ton compte une fois les clés ajoutées dans <code>www/js/firebase-sync.js</code>.
+            Permet de sauvegarder ton registre en ligne et de le récupérer sur un autre appareil.
           </p>
 
           <div id="cloudAuthForm" class="stack-sm">
@@ -381,7 +384,7 @@
         <div class="card">
           <h3>À propos de Juwayote</h3>
           <p class="card-help">
-            Page dédiée (<code>www/about.html</code> et <code>www/css/about.css</code>) conçue pour être modifiée facilement dans SPCK Editor.
+            En savoir plus sur l'auteur, les objectifs et le développement de l'App ? cliquez sur ouvrir la page à propos.
           </p>
           <a href="about.html" class="btn btn-secondary btn-full">Ouvrir la page À propos</a>
         </div>
@@ -391,19 +394,19 @@
     <!-- Barre de navigation inférieure fixe à 4 onglets -->
     <nav class="bottom-nav" aria-label="Navigation principale">
       <button type="button" class="nav-btn active" data-tab="expense">
-        <span class="nav-icon">＋</span>
+        <span class="nav-icon"><i class="fa-solid fa-plus"></i></span>
         <span class="nav-label">Saisie</span>
       </button>
       <button type="button" class="nav-btn" data-tab="reports">
-        <span class="nav-icon">📊</span>
+        <span class="nav-icon"><i class="fa-solid fa-gauge-high"></i></span>
         <span class="nav-label">Rapports</span>
       </button>
       <button type="button" class="nav-btn" data-tab="history">
-        <span class="nav-icon">🧾</span>
+        <span class="nav-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
         <span class="nav-label">Historique</span>
       </button>
       <button type="button" class="nav-btn" data-tab="settings">
-        <span class="nav-icon">⚙️</span>
+        <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
         <span class="nav-label">Paramètres</span>
       </button>
     </nav>

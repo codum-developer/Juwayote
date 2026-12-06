@@ -1,11 +1,12 @@
 /* Variables de thème mobile-first pour Juwayote (sans dépendance externe) */
 :root {
-  --bg-page: #f4f6f9;
-  --bg-card: #ffffff;
-  --bg-subtle: #eef2f7;
-  --text-main: #131c2e;
-  --text-muted: #5a677d;
+  --bg-page: #28342AD1;
+  --bg-card: #4C4C4C;
+  --bg-subtle: #6C96A9DE;
+  --text-main: #FFFFFF;
+  --text-muted: #EBFFFB;
   --primary: #0f6cbd;
+  --secondary: #6BCDA7;
   --primary-dark: #0a4f8c;
   --accent-gold: #b47b00;
   --danger: #c62828;
@@ -95,11 +96,13 @@ body {
 
 .topbar {
   position: sticky;
-  top: 0;
+  top: 7px;
   z-index: 20;
-  background: var(--bg-card);
-  border-bottom: 1px solid var(--border);
+  background: var(--secondary);
+  border-radius: 10px;
   padding: 12px 16px;
+  margin: 0 7px 20px 7px;
+  box-shadow: -1px 0 10px 5px #3B3B3B;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,7 +111,7 @@ body {
 
 .topbar-tag {
   display: block;
-  font-size: 11px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--primary);
 }
@@ -142,13 +145,14 @@ body {
 
 .btn-link-chip {
   text-decoration: none;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-main);
   background: var(--bg-subtle);
   padding: 6px 10px;
   border-radius: 999px;
   white-space: nowrap;
+  margin-left: 5px;
 }
 
 /* Bannière de notification */
@@ -267,9 +271,9 @@ select {
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid var(--border);
+  border: 1.5px double var(--border);
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: #303233E3;
   color: var(--text-main);
   font-size: 15px;
 }
@@ -389,6 +393,7 @@ select:focus {
   cursor: pointer;
 }
 
+
 /* Rapports, totaux et classements */
 .period-modes {
   display: grid;
@@ -410,9 +415,11 @@ select:focus {
   color: var(--text-muted);
   cursor: pointer;
 }
-
+.period-mode-btn:focus {
+  outline: none;
+}
 .period-mode-btn.active {
-  background: var(--bg-card);
+  background: var(--accent-gold);
   color: var(--primary);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
@@ -474,7 +481,7 @@ select:focus {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
-  background: #fafbfd;
+  background: var(--bg-card);
 }
 
 .rank-top {
@@ -493,21 +500,21 @@ select:focus {
 .rank-amounts {
   font-size: 13px;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--secondary);
   text-align: right;
 }
 
 .rank-bar-track {
   width: 100%;
   height: 7px;
-  background: var(--bg-subtle);
+  background: var(--secondary);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .rank-bar-fill {
   height: 100%;
-  background: var(--primary);
+  background: var(--secondary);
   border-radius: 999px;
 }
 
@@ -637,9 +644,9 @@ select:focus {
   z-index: 30;
   height: 64px;
   background: var(--bg-card);
-  border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  
 }
 
 .nav-btn {
@@ -647,16 +654,20 @@ select:focus {
   background: transparent;
   color: var(--text-muted);
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: 2px;
+  align-items: center ;
+  flex-direction: column;
   cursor: pointer;
+}
+.nav-btn:focus{
+  outline: none;
 }
 
 .nav-btn.active {
   color: var(--primary);
   font-weight: 700;
+  background: var(--secondary);
+  border-radius: 0 50%;
 }
 
 .nav-icon {
@@ -665,5 +676,5 @@ select:focus {
 }
 
 .nav-label {
-  font-size: 11px;
+  font-size: 13px;
 }
